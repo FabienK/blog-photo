@@ -1,0 +1,335 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import lettre from '../assets/publications/colere/lettre.png';
+import cadre from '../assets/publications/colere/cadre.png';
+import pancartes from '../assets/publications/colere/pancartes.png';
+
+const articles = [
+	{
+		number: '1',
+		title: 'La lettre que le stylo a déchirée',
+		image: lettre,
+		alt: "Feuille lignée posée sur un bureau en bois, quelques lignes manuscrites, le papier fendu de part en part par la pression d'un stylo posé à côté",
+		paragraphs: [
+			"Une feuille lignée sur un bureau, dans la lumière grise du matin. Quelques lignes écrites à la main, puis la page fendue de part en part : le stylo a appuyé si fort qu'il a traversé le papier. Il est posé juste à côté, comme lâché d'un coup.",
+			"La colère ne crie pas toujours. Souvent, elle se tait et passe dans la main. On s'assoit pour écrire calmement ce qu'on a sur le cœur, et le geste trahit ce que les mots retenaient : la pression monte ligne après ligne, jusqu'à déchirer la page. Cette lettre ne sera sans doute jamais envoyée. Elle aura quand même servi à quelque chose — mettre dehors, sur une feuille plutôt que sur quelqu'un, ce qui ne tenait plus à l'intérieur.",
+		],
+		prompt:
+			'Realistic close-up photo of a sheet of lined writing paper on a wooden desk, a short handwritten draft letter heavily crossed out, the paper torn through in several places by a ballpoint pen pressed far too hard, the pen lying beside it, cold grey morning window light, shallow depth of field, illegible blurred handwriting, no people, no hands.',
+	},
+	{
+		number: '2',
+		title: 'Le cadre de travers, après la porte',
+		image: cadre,
+		alt: "Tableau dans un cadre doré penché sur son clou, à côté d'une porte blanche fermée, fine fissure dans le plâtre et poussière blanche sur le parquet",
+		paragraphs: [
+			"Un mur blanc à côté d'une porte fermée. Un tableau penche nettement sur son clou, une fine fissure court dans le plâtre au-dessus du chambranle, et un peu de poussière blanche s'est déposée sur le parquet. La pièce est silencieuse.",
+			"On ne voit personne, et il n'y a plus rien à entendre : la porte a claqué, et c'est fini. La colère a duré quelques secondes, mais la maison, elle, s'en souvient. Le cadre restera de travers jusqu'à ce que quelqu'un le redresse — et ce geste-là, plus tard, sera peut-être le premier pas vers la réconciliation. La colère passe vite ; ce qu'elle déplace demande, ensuite, à être remis en place à la main.",
+		],
+		prompt:
+			'Realistic close-up photo of a white painted wall right next to a door frame, a small framed landscape picture hanging strongly tilted at a steep angle, knocked crooked by a violently slammed door, a thin fresh crack in the plaster above the door frame, small white plaster flakes and dust on the wooden floor below, dim quiet evening light, no people.',
+	},
+	{
+		number: '3',
+		title: 'Les pancartes rincées par la pluie',
+		image: pancartes,
+		alt: "Rangée de pancartes en carton sur tasseaux contre un mur de briques, encre noire délavée par la pluie en longues coulures, trottoir mouillé",
+		paragraphs: [
+			"Contre un mur de briques, une rangée de pancartes en carton montées sur des tasseaux, laissées là après une manifestation. La pluie a lavé les slogans : l'encre noire a coulé en longues traînées, plus aucun mot n'est lisible. Le trottoir brille encore.",
+			"Ce qu'elles disaient, on ne le saura pas, et c'est voulu. Ces pancartes rappellent que la colère n'est pas qu'un débordement à cacher : partagée, peinte au marqueur, portée à bout de bras dans la rue, elle devient une façon de dire « ça ne va pas » à plusieurs. Elle s'use, elle aussi — la pluie finit par effacer les lettres. Mais il a fallu de la colère pour que quelqu'un, un soir, découpe ces cartons et prenne le temps d'écrire dessus.",
+		],
+		prompt:
+			'Realistic photo of a pile of rain-soaked blank brown cardboard placards on wooden sticks leaning against a red brick wall after a street demonstration, the black marker ink completely washed out by rain into long dark drips and streaks, no letters, no words, no symbols, wet reflective pavement, grey overcast daylight, no people.',
+	},
+];
+---
+
+<Base
+	title="Colère — Prisme"
+	description="Trois photographies générées pour regarder la colère par ses traces : une lettre déchirée par le stylo, un cadre de travers après une porte claquée, des pancartes délavées par la pluie."
+>
+	<header class="site-header">
+		<div class="wrap site-header__inner">
+			<a class="wordmark" href={`${import.meta.env.BASE_URL}/`}>Prisme</a>
+			<a class="back-link" href={`${import.meta.env.BASE_URL}/`}>← Toutes les publications</a>
+		</div>
+	</header>
+
+	<main>
+		<section class="pub-header">
+			<div class="wrap pub-header__inner">
+				<p class="case-ref">Numéro 15 — 29 novembre 2026 — 3 photographies</p>
+				<h1 class="pub-title">Colère</h1>
+				<p class="pub-intro">
+					Ni poing serré, ni visage rouge, ni volcan — la colère vue après
+					coup, par ce qu'elle laisse derrière elle : une page fendue, un
+					cadre qui penche, des slogans que la pluie a rincés.
+				</p>
+			</div>
+		</section>
+
+		<section class="posters">
+			<div class="wrap wrap--poster">
+				{
+					articles.map((article, i) => (
+						<article class="poster">
+							<div class="poster__head">
+								<span class="poster__number" aria-hidden="true">{article.number}</span>
+								<h2 class="poster__title">{article.title}</h2>
+							</div>
+							<div class="poster__image">
+								<Image
+									src={article.image}
+									alt={article.alt}
+									widths={[480, 900, 1400]}
+									sizes="(min-width: 52rem) 44rem, 90vw"
+									loading={i === 0 ? 'eager' : 'lazy'}
+								/>
+							</div>
+							<div class="poster__body">
+								{article.paragraphs.map((p) => (
+									<p>{p}</p>
+								))}
+							</div>
+							<div class="poster__meta">
+								<span>
+									Photo générée avec <strong>ShowMe5WH</strong> — modèle{' '}
+									<strong>Flux (schnell)</strong> (ComfyUI, en local)
+								</span>
+								<details>
+									<summary>Voir le prompt de génération</summary>
+									<p>{article.prompt}</p>
+								</details>
+							</div>
+						</article>
+					))
+				}
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="wrap">
+			<p>
+				Photographies générées avec <strong>ShowMe5WH</strong> (ComfyUI, en
+				local). Textes et mise en page : l'auteur, assisté de Claude.
+			</p>
+			<a class="back-link" href={`${import.meta.env.BASE_URL}/`}>← Retour à Prisme</a>
+		</div>
+	</footer>
+</Base>
+
+<style>
+	@import url('https://fonts.googleapis.com/css2?family=Syne:wght@500;600&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&display=swap');
+
+	:global(body) {
+		--paper: #cdb48d;
+		--ink: #17130f;
+		--ink-soft: #4a3c2b;
+		--rule: rgba(23, 19, 15, 0.28);
+		--accent: #c7361c;
+		--accent-strong: #9e2510;
+		--surface-raised: #d9c4a0;
+		--font-display: 'Syne', 'Space Grotesk', sans-serif;
+		--font-body: 'Crimson Pro', 'Source Serif 4', Georgia, serif;
+	}
+
+	.site-header {
+		padding: 1.75rem 0;
+		border-bottom: 2px solid var(--ink);
+	}
+	.site-header__inner {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+		flex-wrap: wrap;
+	}
+	.wordmark {
+		font-family: var(--font-display);
+		font-size: 1.3rem;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+		text-decoration: none;
+		color: var(--ink);
+	}
+	.back-link {
+		font-family: var(--font-display);
+		font-size: 0.78rem;
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--ink-soft);
+		text-decoration: none;
+		border-bottom: 1px solid transparent;
+		transition: border-color 0.2s ease, color 0.2s ease;
+	}
+	.back-link:hover {
+		color: var(--accent-strong);
+		border-color: currentColor;
+	}
+
+	.pub-header {
+		padding: 3.5rem 0 3rem;
+	}
+	.pub-header__inner {
+		max-width: 44rem;
+	}
+	.case-ref {
+		font-family: var(--font-display);
+		font-size: 0.76rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--accent-strong);
+	}
+	.pub-title {
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: clamp(3rem, 9vw + 1rem, 6.5rem);
+		line-height: 0.95;
+		letter-spacing: -0.03em;
+		text-transform: uppercase;
+		margin: 0.6rem 0 1.6rem;
+		color: var(--ink);
+	}
+	.pub-intro {
+		font-family: var(--font-body);
+		font-size: 1.22rem;
+		line-height: 1.55;
+		color: var(--ink-soft);
+		max-width: 36rem;
+		margin: 0;
+	}
+
+	.posters {
+		padding-bottom: 4.5rem;
+	}
+	.wrap--poster {
+		max-width: 46rem;
+	}
+
+	.poster {
+		padding: 2.5rem 0 1rem;
+	}
+	/* Séparation oblique : un trait vermillon incliné, comme une rature */
+	.poster + .poster::before {
+		content: '';
+		display: block;
+		height: 3px;
+		width: 60%;
+		margin: 0 auto 3.5rem;
+		background: var(--accent);
+		transform: rotate(-3deg);
+	}
+
+	.poster__head {
+		display: flex;
+		align-items: baseline;
+		gap: 1rem;
+		margin-bottom: 1.4rem;
+	}
+	.poster__number {
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 3.2rem;
+		line-height: 1;
+		color: var(--accent);
+		flex-shrink: 0;
+	}
+	.poster__title {
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: clamp(1.45rem, 2.4vw + 1rem, 2.1rem);
+		line-height: 1.15;
+		letter-spacing: -0.015em;
+		margin: 0;
+		color: var(--ink);
+	}
+
+	/* Image façon affiche collée : ombre pleine décalée, sans flou */
+	.poster__image {
+		position: relative;
+		margin: 0 0.75rem 2.2rem 0;
+		border: 2px solid var(--ink);
+		box-shadow: 0.75rem 0.75rem 0 var(--accent);
+	}
+	.poster__image :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.poster__body {
+		max-width: 38rem;
+	}
+	.poster__body p {
+		font-family: var(--font-body);
+		font-size: 1.18rem;
+		line-height: 1.6;
+		color: var(--ink);
+		margin: 0;
+	}
+	.poster__body p + p {
+		margin-top: 1rem;
+	}
+
+	.poster__meta {
+		margin-top: 1.5rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--rule);
+		max-width: 38rem;
+		font-family: var(--font-body);
+		font-size: 0.98rem;
+		color: var(--ink-soft);
+	}
+	.poster__meta strong {
+		color: var(--ink);
+		font-weight: 500;
+	}
+	.poster__meta details {
+		margin-top: 0.6rem;
+	}
+	.poster__meta summary {
+		cursor: pointer;
+		color: var(--accent-strong);
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: 0.76rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+	.poster__meta details p {
+		margin: 0.6rem 0 0;
+		font-style: italic;
+		line-height: 1.55;
+		color: var(--ink-soft);
+	}
+
+	.site-footer {
+		padding: 2.5rem 0 3rem;
+		border-top: 2px solid var(--ink);
+	}
+	.site-footer .wrap {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+	.site-footer p {
+		margin: 0;
+		font-family: var(--font-body);
+		font-size: 1rem;
+		color: var(--ink-soft);
+	}
+
+	@media (max-width: 30rem) {
+		.poster__number {
+			font-size: 2.4rem;
+		}
+		.poster__image {
+			box-shadow: 0.5rem 0.5rem 0 var(--accent);
+			margin-right: 0.5rem;
+		}
+	}
+</style>

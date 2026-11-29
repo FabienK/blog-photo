@@ -1,0 +1,6 @@
+Modèle : Flux (version schnell) — ShowMe5WH, style "Photoréaliste", model_id flux_schnell_photo
+
+Script (anglais, écrit directement — pratique validée pour éviter les mistraductions Argos) :
+Realistic close-up photo of a sheet of lined writing paper on a wooden desk, a short handwritten draft letter heavily crossed out, the paper torn through in several places by a ballpoint pen pressed far too hard, the pen lying beside it, cold grey morning window light, shallow depth of field, illegible blurred handwriting, no people, no hands.
+
+Seed obtenue : 3372320822 (tentative 1/3, conservée)

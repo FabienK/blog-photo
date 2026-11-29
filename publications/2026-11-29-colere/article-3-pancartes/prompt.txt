@@ -1,0 +1,7 @@
+Modèle : Flux (version schnell) — ShowMe5WH, style "Photoréaliste", model_id flux_schnell_photo
+
+Script (anglais, écrit directement) :
+Realistic photo of a pile of rain-soaked blank brown cardboard placards on wooden sticks leaning against a red brick wall after a street demonstration, the black marker ink completely washed out by rain into long dark drips and streaks, no letters, no words, no symbols, wet reflective pavement, grey overcast daylight, no people.
+
+Seed obtenue : 2365662630 (tentative 2/3)
+Tentative 1 rejetée (essai1-rejete.png, seed 3847964754) : pseudo-mots lisibles et dessins de cœurs sur les pancartes (hors sujet, contraire au prompt).

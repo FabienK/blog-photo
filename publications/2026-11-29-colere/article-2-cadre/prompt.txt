@@ -1,0 +1,7 @@
+Modèle : Flux (version schnell) — ShowMe5WH, style "Photoréaliste", model_id flux_schnell_photo
+
+Script (anglais, écrit directement) :
+Realistic close-up photo of a white painted wall right next to a door frame, a small framed landscape picture hanging strongly tilted at a steep angle, knocked crooked by a violently slammed door, a thin fresh crack in the plaster above the door frame, small white plaster flakes and dust on the wooden floor below, dim quiet evening light, no people.
+
+Seed obtenue : 407048037 (tentative 2/3)
+Tentative 1 rejetée (essai1-rejete.png, seed 2177046024) : cadre resté droit, un second cadre posé sur la porte, trace de colère illisible.

@@ -1,5 +1,4 @@
 # Thèmes
-- Colère
 - Beauté
 - Gratitude
 - Jalousie

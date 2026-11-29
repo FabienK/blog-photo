@@ -15,6 +15,7 @@ import ingeniositeCoverImage from '../assets/publications/ingeniosite/antenne.pn
 import humanismeCoverImage from '../assets/publications/humanisme/lettres.png';
 import eugenismeCoverImage from '../assets/publications/eugenisme/ruban.png';
 import amourCoverImage from '../assets/publications/amour/tasse.png';
+import colereCoverImage from '../assets/publications/colere/cadre.png';
 ---
 
 <Base
@@ -31,7 +32,7 @@ import amourCoverImage from '../assets/publications/amour/tasse.png';
 	<main>
 		<section class="hero">
 			<div class="wrap hero__inner">
-				<p class="eyebrow">Numéro 14 — 22 novembre 2026</p>
+				<p class="eyebrow">Numéro 15 — 29 novembre 2026</p>
 				<h1 class="hero__title">Chaque semaine,<br />un mot devient une image.</h1>
 				<p class="hero__lede">
 					Un thème imposé, une poignée de photographies générées, et un texte pour
@@ -46,6 +47,28 @@ import amourCoverImage from '../assets/publications/amour/tasse.png';
 		<section class="issues">
 			<div class="wrap">
 				<p class="eyebrow issues__label">Publications</p>
+
+				<a class="issue-card" href={`${import.meta.env.BASE_URL}/colere/`}>
+					<div class="issue-card__media">
+						<Image
+							src={colereCoverImage}
+							alt="Tableau dans un cadre doré penché sur son clou, à côté d'une porte blanche fermée, fine fissure dans le plâtre et poussière blanche sur le parquet"
+							widths={[480, 768, 1200]}
+							sizes="(min-width: 60rem) 40rem, 100vw"
+							loading="eager"
+						/>
+					</div>
+					<div class="issue-card__text">
+						<p class="eyebrow">29 novembre 2026 · 3 photographies</p>
+						<h2 class="issue-card__title">Colère</h2>
+						<p class="issue-card__excerpt">
+							Une lettre fendue par le stylo, un cadre de travers après une
+							porte claquée, des pancartes délavées par la pluie — la colère
+							vue par les traces qu'elle laisse.
+						</p>
+						<span class="issue-card__cta">Lire la publication →</span>
+					</div>
+				</a>
 
 				<a class="issue-card" href={`${import.meta.env.BASE_URL}/amour/`}>
 					<div class="issue-card__media">
