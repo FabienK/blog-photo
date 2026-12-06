@@ -1,0 +1,7 @@
+Modèle : Flux (version schnell) — ShowMe5WH, style "Photoréaliste", model_id flux_schnell_photo
+
+Script (anglais, écrit directement) :
+Realistic macro photo of a ghostly leaf skeleton, a see-through filigree mesh of fine veins with no leaf tissue left, mostly empty space, resting on black wet slate in winter, low golden backlight making the filigree glow, frost crystals, shallow depth of field, no people.
+
+Seed obtenue : 3727144160 (tentative 3/3, conservée — maximum atteint)
+Tentatives 1/3 (seed 3624810687) et 2/3 (seed 2600260024) rejetées : feuille morte ordinaire, sans l'aspect dentelle demandé. Le modèle ne produit pas une vraie feuille squelette ajourée ; la 3e, presque transparente, est la plus proche. Texte adapté en conséquence.

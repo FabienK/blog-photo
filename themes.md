@@ -1,5 +1,4 @@
 # Thèmes
-- Beauté
 - Gratitude
 - Jalousie
 - Intelligence

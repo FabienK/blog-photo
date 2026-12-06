@@ -1,0 +1,7 @@
+Modèle : Flux (version schnell) — ShowMe5WH, style "Photoréaliste", model_id flux_schnell_photo
+
+Script (anglais, écrit directement) :
+Realistic macro photo of the reverse side of a finished hand-embroidered linen cloth, densely covered with thousands of short satin stitches seen from behind, overlapping thread jumps, small knots and trailing loose ends in deep red, ochre and teal, the messy back of a flower embroidery forming a rich abstract texture, the cloth half turned over at the corner revealing a neat flower motif on the front, worn wooden table, soft window light, no people, no hands.
+
+Seed obtenue : 1909991407 (tentative 2/3, conservée)
+Tentative 1/3 (seed 881538051, essai1-rejete.png) : fils lâches posés sur une toile vierge dans un tambour, ne lisait pas comme l'envers d'une broderie.

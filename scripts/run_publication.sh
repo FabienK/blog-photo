@@ -21,6 +21,8 @@ LOG_DIR="$PROJECT_DIR/automation/logs"
 LAST_RUN_FILE="$STATE_DIR/last_run.txt"
 THEMES_FILE="$PROJECT_DIR/themes.md"
 CLAUDE_BIN="${CLAUDE_BIN:-/Users/fabien_1/.local/bin/claude}"
+CLAUDE_VERSIONS_DIR="/Users/fabien_1/.local/share/claude/versions"
+tried_bins=" $(readlink -f "$CLAUDE_BIN") "
 PYTHON_BIN="${PYTHON_BIN:-/Library/Frameworks/Python.framework/Versions/3.14/bin/python3}"
 MAX_ATTEMPTS=3
 RETRY_DELAY_SECONDS=60
@@ -30,6 +32,21 @@ RUN_LOG="$LOG_DIR/run_publication.log"
 
 log() {
 	printf '%s — %s\n' "$(date '+%Y-%m-%dT%H:%M:%S%z')" "$1" >>"$RUN_LOG"
+}
+
+next_claude_bin() {
+	# Une mise à jour automatique de claude peut produire une version que macOS
+	# empêche de lire le dossier du projet (EPERM, vu avec 2.1.333) : on bascule
+	# sur la version installée la plus récente qui n'a pas encore été essayée.
+	local f
+	for f in $(ls -1t "$CLAUDE_VERSIONS_DIR" 2>/dev/null); do
+		f="$CLAUDE_VERSIONS_DIR/$f"
+		[[ "$tried_bins" == *" $f "* ]] && continue
+		tried_bins+="$f "
+		CLAUDE_BIN="$f"
+		return 0
+	done
+	return 1
 }
 
 notify() {
@@ -106,6 +123,11 @@ while [[ $attempt -le $MAX_ATTEMPTS ]]; do
 
 		log "tentative $attempt terminée sans erreur mais sans dossier de preview détecté (voir $out_file)"
 	else
+		if grep -q "Can't read the current directory" "$err_file" 2>/dev/null && next_claude_bin; then
+			log "claude refusé par macOS sur le dossier du projet (EPERM) — bascule sur $CLAUDE_BIN, sans compter une tentative"
+			notify "Prisme : claude basculé sur une ancienne version" "La version de claude utilisée par défaut ne peut pas lire le dossier du projet (EPERM). Le run continue avec $CLAUDE_BIN. À corriger : voir etat.md."
+			continue
+		fi
 		log "tentative $attempt échouée (code sortie $exit_code — voir $err_file)"
 	fi
 

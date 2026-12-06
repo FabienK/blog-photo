@@ -16,6 +16,7 @@ import humanismeCoverImage from '../assets/publications/humanisme/lettres.png';
 import eugenismeCoverImage from '../assets/publications/eugenisme/ruban.png';
 import amourCoverImage from '../assets/publications/amour/tasse.png';
 import colereCoverImage from '../assets/publications/colere/cadre.png';
+import beauteCoverImage from '../assets/publications/beaute/flaque.png';
 ---
 
 <Base
@@ -32,7 +33,7 @@ import colereCoverImage from '../assets/publications/colere/cadre.png';
 	<main>
 		<section class="hero">
 			<div class="wrap hero__inner">
-				<p class="eyebrow">Numéro 15 — 29 novembre 2026</p>
+				<p class="eyebrow">Numéro 16 — 6 décembre 2026</p>
 				<h1 class="hero__title">Chaque semaine,<br />un mot devient une image.</h1>
 				<p class="hero__lede">
 					Un thème imposé, une poignée de photographies générées, et un texte pour
@@ -48,6 +49,28 @@ import colereCoverImage from '../assets/publications/colere/cadre.png';
 			<div class="wrap">
 				<p class="eyebrow issues__label">Publications</p>
 
+				<a class="issue-card" href={`${import.meta.env.BASE_URL}/beaute/`}>
+					<div class="issue-card__media">
+						<Image
+							src={beauteCoverImage}
+							alt="Flaque sur l'asphalte mouillé d'un parking, irisée de violet, de vert et d'or par un film d'huile"
+							widths={[480, 768, 1200]}
+							sizes="(min-width: 60rem) 40rem, 100vw"
+							loading="eager"
+						/>
+					</div>
+					<div class="issue-card__text">
+						<p class="eyebrow">6 décembre 2026 · 3 photographies</p>
+						<h2 class="issue-card__title">Beauté</h2>
+						<p class="issue-card__excerpt">
+							Une flaque irisée sur un parking, l'envers d'une broderie, une
+							feuille morte devenue transparente — la beauté là où on ne
+							la cherche pas.
+						</p>
+						<span class="issue-card__cta">Lire la publication →</span>
+					</div>
+				</a>
+
 				<a class="issue-card" href={`${import.meta.env.BASE_URL}/colere/`}>
 					<div class="issue-card__media">
 						<Image
@@ -55,7 +78,7 @@ import colereCoverImage from '../assets/publications/colere/cadre.png';
 							alt="Tableau dans un cadre doré penché sur son clou, à côté d'une porte blanche fermée, fine fissure dans le plâtre et poussière blanche sur le parquet"
 							widths={[480, 768, 1200]}
 							sizes="(min-width: 60rem) 40rem, 100vw"
-							loading="eager"
+							loading="lazy"
 						/>
 					</div>
 					<div class="issue-card__text">

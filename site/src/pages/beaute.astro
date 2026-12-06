@@ -1,0 +1,360 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import flaque from '../assets/publications/beaute/flaque.png';
+import envers from '../assets/publications/beaute/envers.png';
+import feuille from '../assets/publications/beaute/feuille.png';
+
+const articles = [
+	{
+		number: 'I',
+		title: 'La flaque du parking',
+		where: 'Asphalte, huile de moteur, pluie',
+		image: flaque,
+		alt: "Flaque sur l'asphalte mouillé d'un parking de supermarché, irisée de violet, de vert et d'or par un film d'huile, ticket de caisse froissé au bord",
+		paragraphs: [
+			"Un parking de supermarché, un soir de pluie. Dans un creux de l'asphalte, une flaque, et à sa surface une goutte d'huile tombée d'un moteur qui s'est étalée en anneaux violets, verts et dorés. Un ticket de caisse froissé traîne au bord.",
+			"Tout, dans cette image, devrait être laid : du bitume, une fuite, un déchet. Et pourtant on s'arrête. La beauté ne demande pas la permission du lieu ; elle tient parfois à un phénomène de physique que personne n'a voulu — une couche d'huile assez fine pour que la lumière s'y décompose. Elle ne dure que le temps que la flaque sèche, et elle n'existe que pour qui baisse les yeux au lieu de presser le pas vers sa voiture.",
+		],
+		prompt:
+			'Realistic photo, low angle close-up of a small puddle on dark wet asphalt in a supermarket parking lot after the rain, a thin film of spilled oil spreading on the water into swirling iridescent rainbow colours, violet, green and gold, a crushed paper receipt at the edge, overcast evening light, shallow depth of field, no people.',
+	},
+	{
+		number: 'II',
+		title: "L'envers de la broderie",
+		where: 'Lin, fils de coton, aiguille',
+		image: envers,
+		alt: "Envers d'une toile de lin brodée couvert de points rouges serrés et de fils qui se croisent, coin replié montrant l'endroit : une fleur rouge nette et une tige aux feuilles bleu-vert",
+		paragraphs: [
+			"Une toile de lin brodée, posée sur une table, montrée à l'envers. Des milliers de points serrés, des sauts de fil qui se croisent, des nœuds, des bouts qui pendent : un fouillis rouge et ocre. Dans le coin, la toile se replie et laisse voir l'endroit — une fleur nette, une tige, des feuilles bien rangées.",
+			"On n'expose jamais ce côté-là. Pourtant, il raconte tout ce que la fleur cache : chaque passage d'aiguille, les heures, les reprises. La beauté qu'on montre a presque toujours un envers moins sage, fait de tâtonnements et de fils qui dépassent. Regarder les deux faces ensemble, c'est comprendre que l'une ne va pas sans l'autre — et que le désordre du dessous a sa propre splendeur, plus libre que le motif qu'il soutient.",
+		],
+		prompt:
+			'Realistic macro photo of the reverse side of a finished hand-embroidered linen cloth, densely covered with thousands of short satin stitches seen from behind, overlapping thread jumps, small knots and trailing loose ends in deep red, ochre and teal, the messy back of a flower embroidery forming a rich abstract texture, the cloth half turned over at the corner revealing a neat flower motif on the front, worn wooden table, soft window light, no people, no hands.',
+	},
+	{
+		number: 'III',
+		title: "La feuille que l'hiver a rendue transparente",
+		where: 'Feuille morte, ardoise, givre',
+		image: feuille,
+		alt: 'Feuille morte presque transparente posée sur une ardoise mouillée, ses nervures éclairées à contre-jour par un soleil bas, quelques cristaux de givre',
+		paragraphs: [
+			"Une feuille morte sur une ardoise mouillée, un matin de décembre. Le soleil bas passe derrière elle : elle s'allume comme une lanterne, et l'on voit tout son réseau de nervures, jusqu'aux plus fines, dessiné en filigrane. Quelques cristaux de givre autour.",
+			"À l'automne, on la trouvait belle pour ses couleurs. Maintenant qu'elle se défait, il ne reste presque plus que sa structure, et c'est là qu'elle devient la plus fine. La beauté n'est pas réservée à ce qui est neuf ou en pleine forme : l'usure retire le superflu et révèle ce qui tenait l'ensemble. Encore quelques jours de pluie et elle aura disparu — raison de plus pour la regarder maintenant.",
+		],
+		prompt:
+			'Realistic macro photo of a ghostly leaf skeleton, a see-through filigree mesh of fine veins with no leaf tissue left, mostly empty space, resting on black wet slate in winter, low golden backlight making the filigree glow, frost crystals, shallow depth of field, no people.',
+	},
+];
+---
+
+<Base
+	title="Beauté — Prisme"
+	description="Trois photographies générées pour chercher la beauté là où on ne l'attend pas : une flaque irisée sur un parking, l'envers d'une broderie, une feuille morte devenue transparente."
+>
+	<header class="site-header">
+		<div class="wrap site-header__inner">
+			<a class="wordmark" href={`${import.meta.env.BASE_URL}/`}>Prisme</a>
+			<a class="back-link" href={`${import.meta.env.BASE_URL}/`}>← Toutes les publications</a>
+		</div>
+	</header>
+
+	<main>
+		<section class="pub-header">
+			<div class="wrap pub-header__inner">
+				<p class="pub-ref">Numéro 16 — 6 décembre 2026 — 3 photographies</p>
+				<h1 class="pub-title">Beauté</h1>
+				<span class="pub-sheen" aria-hidden="true"></span>
+				<p class="pub-intro">
+					Ni rose, ni coucher de soleil, ni visage parfait. Trois choses
+					qu'on enjambe ou qu'on cache, accrochées ici comme au musée :
+					une flaque de parking, l'envers d'une broderie, une feuille qui
+					se défait.
+				</p>
+			</div>
+		</section>
+
+		<section class="gallery">
+			<div class="wrap wrap--gallery">
+				{
+					articles.map((article, i) => (
+						<article class="piece">
+							<div class="piece__frame">
+								<div class="piece__mat">
+									<Image
+										src={article.image}
+										alt={article.alt}
+										widths={[480, 900, 1400]}
+										sizes="(min-width: 56rem) 46rem, 86vw"
+										loading={i === 0 ? 'eager' : 'lazy'}
+									/>
+								</div>
+							</div>
+							<div class="piece__label">
+								<span class="piece__number">{article.number}</span>
+								<h2 class="piece__title">{article.title}</h2>
+								<p class="piece__where">{article.where}</p>
+							</div>
+							<div class="piece__body">
+								{article.paragraphs.map((p) => (
+									<p>{p}</p>
+								))}
+							</div>
+							<div class="piece__meta">
+								<span>
+									Photo générée avec <strong>ShowMe5WH</strong> — modèle{' '}
+									<strong>Flux (schnell)</strong> (ComfyUI, en local)
+								</span>
+								<details>
+									<summary>Voir le prompt de génération</summary>
+									<p>{article.prompt}</p>
+								</details>
+							</div>
+						</article>
+					))
+				}
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="wrap">
+			<p>
+				Photographies générées avec <strong>ShowMe5WH</strong> (ComfyUI, en
+				local). Textes et mise en page : l'auteur, assisté de Claude.
+			</p>
+			<a class="back-link" href={`${import.meta.env.BASE_URL}/`}>← Retour à Prisme</a>
+		</div>
+	</footer>
+</Base>
+
+<style>
+	@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Manrope:wght@400;500&display=swap');
+
+	:global(body) {
+		--paper: #efe9e7;
+		--ink: #1d2224;
+		--ink-soft: #565d5f;
+		--rule: rgba(29, 34, 36, 0.18);
+		--accent: #1f5c60;
+		--accent-strong: #154347;
+		--surface-raised: #f8f5f3;
+		--frame: #2a2f31;
+		--sheen-1: #6f5aa8;
+		--sheen-2: #2f8a86;
+		--sheen-3: #c79a3c;
+		--font-display: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
+		--font-body: 'Manrope', 'Inter', system-ui, sans-serif;
+	}
+
+	.site-header {
+		padding: 1.75rem 0;
+		border-bottom: 1px solid var(--rule);
+	}
+	.site-header__inner {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+		flex-wrap: wrap;
+	}
+	.wordmark {
+		font-family: var(--font-display);
+		font-size: 1.35rem;
+		font-weight: 500;
+		font-style: italic;
+		text-decoration: none;
+		color: var(--ink);
+	}
+	.back-link {
+		font-family: var(--font-body);
+		font-size: 0.8rem;
+		font-weight: 500;
+		letter-spacing: 0.06em;
+		color: var(--ink-soft);
+		text-decoration: none;
+		border-bottom: 1px solid transparent;
+		transition: border-color 0.2s ease, color 0.2s ease;
+	}
+	.back-link:hover {
+		color: var(--accent);
+		border-color: currentColor;
+	}
+
+	.pub-header {
+		padding: 4rem 0 3.5rem;
+		text-align: center;
+	}
+	.pub-header__inner {
+		max-width: 42rem;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+	.pub-ref {
+		font-family: var(--font-body);
+		font-size: 0.76rem;
+		font-weight: 500;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--accent);
+		margin: 0;
+	}
+	.pub-title {
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-style: italic;
+		font-size: clamp(3.2rem, 9vw + 1rem, 7rem);
+		line-height: 1;
+		letter-spacing: -0.01em;
+		margin: 0.8rem 0 1.2rem;
+		color: var(--ink);
+	}
+	/* Signature : filet irisé, comme le film d'huile de la flaque */
+	.pub-sheen {
+		display: block;
+		width: 9rem;
+		height: 3px;
+		border-radius: 3px;
+		background: linear-gradient(90deg, var(--sheen-1), var(--sheen-2), var(--sheen-3), var(--sheen-1));
+		margin-bottom: 1.8rem;
+	}
+	.pub-intro {
+		font-family: var(--font-body);
+		font-size: 1.08rem;
+		line-height: 1.7;
+		color: var(--ink-soft);
+		max-width: 34rem;
+		margin: 0;
+	}
+
+	.gallery {
+		padding-bottom: 5rem;
+	}
+	.wrap--gallery {
+		max-width: 50rem;
+	}
+
+	.piece {
+		padding: 3rem 0 2rem;
+	}
+	.piece + .piece {
+		margin-top: 3rem;
+	}
+
+	/* Cadre fin + large passe-partout, comme une épreuve encadrée */
+	.piece__frame {
+		border: 6px solid var(--frame);
+		background: var(--surface-raised);
+		padding: clamp(1.25rem, 4vw, 2.75rem);
+	}
+	.piece__mat {
+		box-shadow: inset 0 0 0 1px var(--rule);
+		padding: 1px;
+	}
+	.piece__mat :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	/* Cartel de musée, aligné à droite sous le cadre */
+	.piece__label {
+		margin: 1.4rem 0 2rem auto;
+		max-width: 22rem;
+		padding-left: 1rem;
+		border-left: 1px solid var(--accent);
+	}
+	.piece__number {
+		font-family: var(--font-body);
+		font-size: 0.74rem;
+		font-weight: 500;
+		letter-spacing: 0.16em;
+		color: var(--accent);
+	}
+	.piece__title {
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-style: italic;
+		font-size: clamp(1.3rem, 1.6vw + 1rem, 1.7rem);
+		line-height: 1.2;
+		margin: 0.25rem 0 0.35rem;
+		color: var(--ink);
+	}
+	.piece__where {
+		font-family: var(--font-body);
+		font-size: 0.86rem;
+		color: var(--ink-soft);
+		margin: 0;
+	}
+
+	.piece__body {
+		max-width: 36rem;
+	}
+	.piece__body p {
+		font-family: var(--font-body);
+		font-size: 1.06rem;
+		line-height: 1.75;
+		color: var(--ink);
+		margin: 0;
+	}
+	.piece__body p + p {
+		margin-top: 1rem;
+	}
+
+	.piece__meta {
+		margin-top: 1.6rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--rule);
+		max-width: 36rem;
+		font-family: var(--font-body);
+		font-size: 0.9rem;
+		color: var(--ink-soft);
+	}
+	.piece__meta strong {
+		color: var(--ink);
+		font-weight: 500;
+	}
+	.piece__meta details {
+		margin-top: 0.6rem;
+	}
+	.piece__meta summary {
+		cursor: pointer;
+		color: var(--accent);
+		font-weight: 500;
+		font-size: 0.82rem;
+		letter-spacing: 0.04em;
+	}
+	.piece__meta details p {
+		margin: 0.6rem 0 0;
+		font-family: var(--font-display);
+		font-style: italic;
+		line-height: 1.6;
+		color: var(--ink-soft);
+	}
+
+	.site-footer {
+		padding: 2.5rem 0 3rem;
+		border-top: 1px solid var(--rule);
+	}
+	.site-footer .wrap {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+	.site-footer p {
+		margin: 0;
+		font-family: var(--font-body);
+		font-size: 0.95rem;
+		color: var(--ink-soft);
+	}
+
+	@media (max-width: 30rem) {
+		.piece__frame {
+			border-width: 4px;
+		}
+		.piece__label {
+			margin-left: 0;
+		}
+	}
+</style>
