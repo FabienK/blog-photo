@@ -239,6 +239,18 @@ anticiper au moment de la conception (pas au premier échec) est tout l'intérê
     et commande touchés, qu'il est couvert par le lancement headless ; consigner les
     tentatives ratées d'un run réussi dans le journal et en notifier l'auteur.
 
+11. **L'outil CLI de l'agent se met à jour tout seul, et une mise à jour peut casser le
+    lancement headless sans rien changer d'autre.**
+    Une nouvelle version peut être refusée par le système (ici macOS : `EPERM` à la lecture du
+    dossier du projet, situé dans un dossier protégé) alors que les versions précédentes, dans
+    le même contexte, fonctionnent. L'échec est instantané, identique aux 3 tentatives, et le
+    réglage d'autorisation qu'on pense devoir donner ne suffit pas forcément (son chemin change
+    à chaque version). → Garder les versions précédentes disponibles, détecter ce refus précis
+    dans la sortie d'erreur et basculer automatiquement sur la version précédente sans
+    consommer de tentative, en prévenant l'auteur. Diagnostiquer en reproduisant le lancement
+    dans le vrai contexte du déclencheur système (job éphémère), jamais depuis un terminal
+    interactif, dont les droits diffèrent.
+
 ---
 
 ## V. Squelette de CLAUDE.md à instancier
