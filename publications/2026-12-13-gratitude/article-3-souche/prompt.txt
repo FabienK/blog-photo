@@ -1,0 +1,6 @@
+Modèle : Flux (version schnell) — ShowMe5WH, style "Photoréaliste", model_id flux_schnell_photo
+
+Script (anglais, écrit directement) :
+Realistic photo of a large fallen tree trunk lying on the floor of a temperate forest, decayed and covered in thick green moss, with several young fir saplings and ferns growing directly out of the rotting wood, soft diffused light through the canopy, morning mist, no people, no text, eye-level view along the trunk
+
+Seed obtenue : 4110512527 (tentative 1/3, conservée)

@@ -1,5 +1,4 @@
 # Thèmes
-- Gratitude
 - Jalousie
 - Intelligence
 - Résilience

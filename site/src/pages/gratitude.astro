@@ -1,0 +1,379 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import bocal from '../assets/publications/gratitude/bocal.png';
+import rue from '../assets/publications/gratitude/rue.png';
+import souche from '../assets/publications/gratitude/souche.png';
+
+const articles = [
+	{
+		number: '01',
+		title: 'Le bocal rendu plein',
+		from: 'un voisin',
+		to: 'le palier d’en face',
+		image: bocal,
+		alt: 'Bocal de confiture d’abricot coiffé d’un tissu vichy rouge et blanc noué d’une ficelle, posé sur un paillasson devant une porte verte de palier',
+		paragraphs: [
+			'Un bocal de confiture d’abricot posé sur un paillasson, devant une porte verte de palier. Un carré de vichy rouge en guise de couvercle, une ficelle nouée. Personne n’a sonné.',
+			'Ce bocal revient. Quelqu’un, la semaine dernière, a prêté une échelle, gardé un chat, monté un colis. On rend le contenant, et on ne le rend jamais vide : c’est une vieille règle de voisinage. La gratitude ne se dit pas toujours ; elle se cuisine, elle se dépose, elle attend derrière une porte qu’on l’ouvre. Elle n’efface pas la dette, elle la fait circuler — demain, c’est l’autre qui frappera avec un bocal à la main.',
+		],
+		prompt:
+			'Realistic photo of a clean glass jar of homemade apricot jam, its lid covered with a square of checked cotton cloth tied with kitchen string, placed on a worn doormat in front of a closed green wooden apartment door, early morning soft light from a stairwell window, no people, no letters, no text, shallow depth of field, 35mm film look',
+	},
+	{
+		number: '02',
+		title: 'La rue lavée avant le jour',
+		from: 'quelqu’un qu’on ne croise pas',
+		to: 'les premiers passants',
+		image: rue,
+		alt: 'Ruelle pavée mouillée à l’aube, pierres brillantes de reflets bleus et dorés, filet d’eau dans le caniveau, balai vert appuyé contre un mur de pierre',
+		paragraphs: [
+			'Une ruelle pavée, à l’aube. Les pierres encore mouillées brillent de bleu et d’or, un filet d’eau court dans le caniveau. Un balai vert est appuyé contre le mur. Les volets sont fermés.',
+			'Quand les premiers passants sortiront, la rue sera simplement propre. Ils ne sauront pas qu’elle l’est parce que quelqu’un est passé avant eux, dans le noir. Une bonne partie de ce qui nous fait vivre fonctionne ainsi : on ne le remarque que le jour où ça manque. La gratitude commence par ce regard-là — voir le balai posé contre le mur, et comprendre que la propreté des pavés n’est pas un état naturel, mais le travail de quelqu’un qu’on ne croisera peut-être jamais.',
+		],
+		prompt:
+			'Realistic photo of an empty narrow cobblestone street at dawn just after it has been washed, wet stones shining with pale blue and gold light, a thin stream of water still running in the gutter, a green municipal street-sweeper broom leaning against a stone wall, shutters still closed, no people, no text, wide angle, calm and quiet atmosphere',
+	},
+	{
+		number: '03',
+		title: 'Le tronc qui nourrit la forêt',
+		from: 'un arbre tombé',
+		to: 'la forêt qui vient',
+		image: souche,
+		alt: 'Tronc d’arbre mort couché dans une forêt brumeuse, couvert de mousse jaune-vert, de jeunes sapins poussant directement sur le bois pourrissant, fougères au premier plan',
+		paragraphs: [
+			'Un grand tronc couché au sol d’une forêt de conifères, dans la brume. L’écorce se défait sous une mousse jaune-vert. Sur le bois qui pourrit, de jeunes sapins s’enracinent, et des fougères poussent tout autour.',
+			'Les forestiers appellent ce genre d’arbre un « bois nourricier ». Mort depuis longtemps, il continue de donner : de l’humidité, de l’azote, un sol surélevé où les jeunes pousses échappent à la concurrence du tapis forestier. Les sapins qui grandissent là ne savent rien de lui. C’est peut-être la forme la plus large de la gratitude : reconnaître que l’on pousse sur ce que d’autres ont laissé — une langue, une maison, un savoir — et que l’on n’a pas fini de leur devoir ce que l’on est.',
+		],
+		prompt:
+			'Realistic photo of a large fallen tree trunk lying on the floor of a temperate forest, decayed and covered in thick green moss, with several young fir saplings and ferns growing directly out of the rotting wood, soft diffused light through the canopy, morning mist, no people, no text, eye-level view along the trunk',
+	},
+];
+---
+
+<Base
+	title="Gratitude — Prisme"
+	description="Trois photographies générées sur la gratitude qui circule sans un mot : un bocal rendu plein, une rue lavée avant le jour, un tronc mort qui nourrit la forêt."
+>
+	<header class="site-header">
+		<div class="wrap site-header__inner">
+			<a class="wordmark" href={`${import.meta.env.BASE_URL}/`}>Prisme</a>
+			<a class="back-link" href={`${import.meta.env.BASE_URL}/`}>← Toutes les publications</a>
+		</div>
+	</header>
+
+	<main>
+		<section class="pub-header">
+			<div class="wrap pub-header__inner">
+				<p class="pub-ref">Numéro 17 — 13 décembre 2026 — 3 photographies</p>
+				<h1 class="pub-title">Gratitude</h1>
+				<p class="pub-intro">
+					Ni mains jointes, ni cœur, ni « merci » écrit en grand. Trois choses
+					reçues sans qu’on l’ait demandé, et un fil qui les relie : ce qu’on
+					doit passe toujours à quelqu’un d’autre.
+				</p>
+			</div>
+		</section>
+
+		<section class="relay">
+			<div class="wrap wrap--relay">
+				<ol class="relay__list">
+					{
+						articles.map((article, i) => (
+							<li class="gift">
+								<span class="gift__node" aria-hidden="true" />
+								<p class="gift__route">
+									<span class="gift__number">{article.number}</span>
+									<span>De <em>{article.from}</em></span>
+									<span class="gift__arrow" aria-hidden="true">→</span>
+									<span>pour <em>{article.to}</em></span>
+								</p>
+								<h2 class="gift__title">{article.title}</h2>
+								<div class="gift__media">
+									<Image
+										src={article.image}
+										alt={article.alt}
+										widths={[480, 900, 1400]}
+										sizes="(min-width: 56rem) 44rem, 88vw"
+										loading={i === 0 ? 'eager' : 'lazy'}
+									/>
+								</div>
+								<div class="gift__body">
+									{article.paragraphs.map((p) => (
+										<p>{p}</p>
+									))}
+								</div>
+								<div class="gift__meta">
+									<span>
+										Photo générée avec <strong>ShowMe5WH</strong> — modèle{' '}
+										<strong>Flux (schnell)</strong> (ComfyUI, en local)
+									</span>
+									<details>
+										<summary>Voir le prompt de génération</summary>
+										<p>{article.prompt}</p>
+									</details>
+								</div>
+							</li>
+						))
+					}
+				</ol>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="wrap">
+			<p>
+				Photographies générées avec <strong>ShowMe5WH</strong> (ComfyUI, en
+				local). Textes et mise en page : l'auteur, assisté de Claude.
+			</p>
+			<a class="back-link" href={`${import.meta.env.BASE_URL}/`}>← Retour à Prisme</a>
+		</div>
+	</footer>
+</Base>
+
+<style>
+	@import url('https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,500;1,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,500&display=swap');
+
+	:global(body) {
+		--paper: #1b2620;
+		--ink: #efe6d4;
+		--ink-soft: #b6b09f;
+		--rule: rgba(239, 230, 212, 0.16);
+		--accent: #e59a5c;
+		--accent-strong: #f2b47e;
+		--surface-raised: #223029;
+		--thread: rgba(229, 154, 92, 0.55);
+		--font-display: 'Gelasio', 'Georgia', serif;
+		--font-body: 'Nunito Sans', 'Inter', system-ui, sans-serif;
+		background: var(--paper);
+		color: var(--ink);
+	}
+
+	.site-header {
+		padding: 1.75rem 0;
+		border-bottom: 1px solid var(--rule);
+	}
+	.site-header__inner {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+		flex-wrap: wrap;
+	}
+	.wordmark {
+		font-family: var(--font-display);
+		font-size: 1.35rem;
+		font-weight: 500;
+		text-decoration: none;
+		color: var(--ink);
+	}
+	.back-link {
+		font-family: var(--font-body);
+		font-size: 0.82rem;
+		font-weight: 500;
+		letter-spacing: 0.04em;
+		color: var(--ink-soft);
+		text-decoration: none;
+		border-bottom: 1px solid transparent;
+		transition: border-color 0.2s ease, color 0.2s ease;
+	}
+	.back-link:hover {
+		color: var(--accent-strong);
+		border-color: currentColor;
+	}
+
+	.pub-header {
+		padding: 4.5rem 0 3rem;
+	}
+	.pub-header__inner {
+		max-width: 46rem;
+	}
+	.pub-ref {
+		font-family: var(--font-body);
+		font-size: 0.8rem;
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		color: var(--accent);
+		margin: 0;
+	}
+	.pub-title {
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: clamp(3rem, 8vw + 1rem, 6.25rem);
+		line-height: 1;
+		letter-spacing: -0.015em;
+		margin: 0.9rem 0 1.4rem;
+		color: var(--ink);
+	}
+	.pub-intro {
+		font-family: var(--font-body);
+		font-size: 1.1rem;
+		line-height: 1.7;
+		color: var(--ink-soft);
+		max-width: 36rem;
+		margin: 0;
+	}
+
+	/* Signature : un fil continu qui relie les trois dons, comme un relais */
+	.relay {
+		padding-bottom: 5rem;
+	}
+	.wrap--relay {
+		max-width: 48rem;
+	}
+	.relay__list {
+		list-style: none;
+		margin: 0;
+		padding: 0 0 0 2.25rem;
+		position: relative;
+	}
+	.relay__list::before {
+		content: '';
+		position: absolute;
+		left: 0.45rem;
+		top: 0.6rem;
+		bottom: 0;
+		width: 2px;
+		background: linear-gradient(to bottom, var(--thread), var(--thread) 85%, transparent);
+	}
+
+	.gift {
+		position: relative;
+		padding: 0.25rem 0 3.5rem;
+	}
+	.gift + .gift {
+		padding-top: 1.5rem;
+	}
+	.gift__node {
+		position: absolute;
+		left: -2.25rem;
+		top: 0.35rem;
+		width: 1.1rem;
+		height: 1.1rem;
+		border-radius: 50%;
+		background: var(--paper);
+		border: 2px solid var(--accent);
+	}
+	.gift + .gift .gift__node {
+		top: 1.6rem;
+	}
+
+	.gift__route {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.25rem 0.55rem;
+		margin: 0;
+		font-family: var(--font-body);
+		font-size: 0.9rem;
+		color: var(--ink-soft);
+	}
+	.gift__route em {
+		font-family: var(--font-display);
+		font-style: italic;
+		color: var(--ink);
+	}
+	.gift__number {
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		color: var(--accent);
+		margin-right: 0.35rem;
+	}
+	.gift__arrow {
+		color: var(--accent);
+	}
+
+	.gift__title {
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: clamp(1.6rem, 2.2vw + 1rem, 2.3rem);
+		line-height: 1.15;
+		margin: 0.5rem 0 1.4rem;
+		color: var(--ink);
+	}
+
+	.gift__media {
+		border-radius: 6px;
+		overflow: hidden;
+		background: var(--surface-raised);
+	}
+	.gift__media :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.gift__body {
+		margin-top: 1.6rem;
+		max-width: 38rem;
+	}
+	.gift__body p {
+		font-family: var(--font-body);
+		font-size: 1.07rem;
+		line-height: 1.75;
+		color: var(--ink);
+		margin: 0;
+	}
+	.gift__body p + p {
+		margin-top: 1rem;
+	}
+
+	.gift__meta {
+		margin-top: 1.5rem;
+		max-width: 38rem;
+		font-family: var(--font-body);
+		font-size: 0.9rem;
+		color: var(--ink-soft);
+	}
+	.gift__meta strong {
+		color: var(--ink);
+		font-weight: 500;
+	}
+	.gift__meta details {
+		margin-top: 0.6rem;
+	}
+	.gift__meta summary {
+		cursor: pointer;
+		color: var(--accent);
+		font-weight: 500;
+		font-size: 0.85rem;
+	}
+	.gift__meta details p {
+		margin: 0.6rem 0 0;
+		font-family: var(--font-display);
+		font-style: italic;
+		line-height: 1.6;
+		color: var(--ink-soft);
+	}
+
+	.site-footer {
+		padding: 2.5rem 0 3rem;
+		border-top: 1px solid var(--rule);
+	}
+	.site-footer .wrap {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+	.site-footer p {
+		margin: 0;
+		font-family: var(--font-body);
+		font-size: 0.95rem;
+		color: var(--ink-soft);
+	}
+
+	@media (max-width: 30rem) {
+		.relay__list {
+			padding-left: 1.6rem;
+		}
+		.relay__list::before {
+			left: 0.3rem;
+		}
+		.gift__node {
+			left: -1.6rem;
+			width: 0.85rem;
+			height: 0.85rem;
+		}
+	}
+</style>

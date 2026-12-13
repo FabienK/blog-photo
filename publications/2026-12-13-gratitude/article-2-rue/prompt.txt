@@ -1,0 +1,6 @@
+Modèle : Flux (version schnell) — ShowMe5WH, style "Photoréaliste", model_id flux_schnell_photo
+
+Script (anglais, écrit directement) :
+Realistic photo of an empty narrow cobblestone street at dawn just after it has been washed, wet stones shining with pale blue and gold light, a thin stream of water still running in the gutter, a green municipal street-sweeper broom leaning against a stone wall, shutters still closed, no people, no text, wide angle, calm and quiet atmosphere
+
+Seed obtenue : 2330257442 (tentative 1/3, conservée)

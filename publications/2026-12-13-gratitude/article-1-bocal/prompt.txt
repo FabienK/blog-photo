@@ -1,0 +1,6 @@
+Modèle : Flux (version schnell) — ShowMe5WH, style "Photoréaliste", model_id flux_schnell_photo
+
+Script (anglais, écrit directement) :
+Realistic photo of a clean glass jar of homemade apricot jam, its lid covered with a square of checked cotton cloth tied with kitchen string, placed on a worn doormat in front of a closed green wooden apartment door, early morning soft light from a stairwell window, no people, no letters, no text, shallow depth of field, 35mm film look
+
+Seed obtenue : 413194291 (tentative 1/3, conservée)
